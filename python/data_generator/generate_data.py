@@ -44,11 +44,11 @@ def main():
     
     # 4. Merchants
     merchants_df = pd.DataFrame({
-        'id': range(1, 1001),
-        'name': [f"Merchant_{i}" for i in range(1, 1001)],
-        'category': np.random.choice(['RETAIL', 'TRAVEL', 'ELECTRONICS', 'FOOD', 'GAMING'], 1001),
-        'city': np.random.choice(['Mumbai', 'Delhi', 'Bangalore', 'International'], 1001),
-        'risk_score': np.random.uniform(0, 100, 1001).round(2)
+        'id': range(1, 1000),
+        'name': [f"Merchant_{i}" for i in range(1, 1000)],
+        'category': np.random.choice(['RETAIL', 'TRAVEL', 'ELECTRONICS', 'FOOD', 'GAMING'], 1000),
+        'city': np.random.choice(['Mumbai', 'Delhi', 'Bangalore', 'International'], 1000),
+        'risk_score': np.random.uniform(0, 100, 1000).round(2)
     })
     
     # 5. Transactions
