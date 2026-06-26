@@ -7,7 +7,7 @@ from database_connection.db_config import get_engine
 def load_data():
     print("Loading data into PostgreSQL...")
     engine = get_engine()
-    raw_dir = '../data/raw/'
+    raw_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'raw'))
     
     files_to_tables = {
         'branches.csv': 'branches',

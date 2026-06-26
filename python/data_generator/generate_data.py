@@ -28,7 +28,7 @@ def main():
         'name': [f"Customer_{i}" for i in range(1, NUM_CUSTOMERS + 1)],
         'dob': pd.date_range(start='1960-01-01', end='2005-01-01', periods=NUM_CUSTOMERS).date,
         'email': [f"user{i}@example.com" for i in range(1, NUM_CUSTOMERS + 1)],
-        'phone': np.random.randint(6000000000, 9999999999, NUM_CUSTOMERS).astype(str),
+        'phone': [f'9{np.random.randint(100000000,999999999)}' for _ in range(NUM_CUSTOMERS)],
         'city': np.random.choice(['Mumbai', 'Delhi', 'Bangalore', 'Pune', 'Kolkata'], NUM_CUSTOMERS)
     })
     
@@ -85,7 +85,7 @@ def main():
     transactions_df.loc[idx_night, 'amount'] = np.random.uniform(50000, 100000, 1500).round(2)
     
     # Save to CSV
-    raw_path = '../data/raw'
+    raw_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'raw'))
     os.makedirs(raw_path, exist_ok=True)
     
     branches_df.to_csv(f'{raw_path}/branches.csv', index=False)

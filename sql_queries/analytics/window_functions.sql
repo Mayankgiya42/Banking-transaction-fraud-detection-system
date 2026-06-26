@@ -1,9 +1,19 @@
 -- DEMONSTRATING ALL 7 REQUIRED WINDOW FUNCTIONS
 
 -- 1. ROW_NUMBER(): Top 3 largest transactions per account
-SELECT account_id, amount, transaction_date,
-       ROW_NUMBER() OVER (PARTITION BY account_id ORDER BY amount DESC) as rn
-FROM transactions
+WITH ranked_transactions AS (
+    SELECT
+        account_id,
+        amount,
+        transaction_date,
+        ROW_NUMBER() OVER (
+            PARTITION BY account_id
+            ORDER BY amount DESC
+        ) AS rn
+    FROM transactions
+)
+SELECT *
+FROM ranked_transactions
 WHERE rn <= 3;
 
 -- 2 & 3. RANK() & DENSE_RANK(): Ranking branches by total customer count

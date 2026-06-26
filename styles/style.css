@@ -1,0 +1,120 @@
+/* Core Theme Colors */
+:root {
+    --bg-main: #0F172A;
+    --bg-card: #1E293B;
+    --bg-card-hover: #334155;
+    --text-main: #F8FAFC;
+    --text-muted: #CBD5E1;
+    --border-color: #334155;
+    --primary: #3B82F6;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --critical: #EF4444;
+    --purple: #8B5CF6;
+}
+
+/* Base Body and App Styling */
+.stApp {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Hide Streamlit Header/Footer */
+header {visibility: hidden;}
+footer {visibility: hidden;}
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 95%;
+}
+
+/* Sidebar Customization */
+[data-testid="stSidebar"] {
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+}
+[data-testid="stSidebar"] * {
+    color: var(--text-main) !important;
+}
+
+/* Custom KPI Cards */
+.kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary);
+}
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0.25rem 0;
+}
+.kpi-trend {
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+}
+.trend-up.good { color: var(--success); }
+.trend-down.good { color: var(--success); }
+.trend-up.bad { color: var(--critical); }
+.trend-down.bad { color: var(--critical); }
+.trend-neutral { color: var(--text-muted); }
+
+/* Headers & Text */
+h1, h2, h3 {
+    color: var(--text-main) !important;
+    font-weight: 700 !important;
+}
+p { color: var(--text-muted); }
+
+/* Custom Expander / Search Panel */
+.streamlit-expanderHeader {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* Custom Table Overrides */
+[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* Primary Button Styling */
+[data-testid="baseButton-primary"] {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: white !important;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+[data-testid="baseButton-primary"]:hover {
+    background-color: #2563EB !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
