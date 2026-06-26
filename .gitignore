@@ -33,3 +33,6 @@ Thumbs.db
 # Generated CSV Files (optional)
 data/raw/*.csv
 data/processed/*.csv
+
+#Tech stack used
+tech_stack_used.md
